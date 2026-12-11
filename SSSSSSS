@@ -1,0 +1,151 @@
+Title: Racket Domain Consolidation – Remove Racket Logic from Birthright and Enable SailPoint Provisioning
+Description:
+As part of the Racket domain consolidation, Racket users are being migrated into the primary Active Directory domain. The Racket-specific logic currently configured in birthright must be removed so that SailPoint provisions new Racket users through the standard onboarding process. Wave 1 and Wave 2 migrations are complete, and the migrated accounts have been correlated to their SailPoint identities.
+Requirements:
+	1. Perform a complete analysis of all Racket users in the HR file against the birthright criteria, and provide counts and supporting lists for each of the following: 
+		○ Users with an existing correlated AD account
+		○ Changes that will be applied to existing users once they meet the birthright criteria
+		○ Users for whom a new account will be created
+		○ Existing users at risk of duplicate account creation (AD account exists but is uncorrelated or already duplicated)
+		○ Active users with missing HR values that could result in account disablement or access removal
+		○ Terminated users
+	2. Validate the birthright roles, transforms, and workflows. Confirm that identity attributes are populated as expected and that all corresponding values are reflected correctly on the AD account.
+	3. Complete end-to-end testing in the sandbox environment for the following scenarios: 
+		○ New user: account creation, mailbox enablement, license assignment, and itnow ticket creation
+		○ Leaver: termination is processed in line with the current process
+		○ Negative test cases
+	4. Provide evidence of all testing performed, along with the test cases used.
+	5. Complete the deployment document and associated artifacts.
+	6. Create the change request for production deployment.
+
+
+Title: General Domain Consolidation – Implement Birthright Exclusion Logic and Validate SailPoint Provisioning Readiness
+Description:
+General is a new business unit planning its domain consolidation for January 1, 2027. SailPoint will begin receiving General user data from HR on December 17, 2026. Logic must be implemented in SailPoint birthright before December 17 to prevent SailPoint from creating accounts for General users ahead of the consolidation. In parallel, the joiner and leaver processes must be validated to confirm the current SailPoint process will work for General users.
+Requirements:
+	1. Implement logic in SailPoint birthright to prevent account creation for General users, and deploy it to production before December 17, 2026.
+	2. Obtain a file from HR for General users to validate the joiner and leaver processes and to perform testing in the sandbox environment.
+	3. Extract data from AD and compare it against the HR file and the birthright criteria, and provide counts and supporting lists for each of the following: 
+		○ Users who meet the birthright criteria
+		○ Users with an existing AD account
+		○ Users for whom a new account will be created
+		○ Terminated users
+		○ Active users with missing HR values that could result in account disablement or access removal
+	4. Validate the birthright roles, transforms, and workflows. Confirm that identity attributes are populated as expected and that all corresponding values are reflected correctly on the AD account.
+	5. Complete end-to-end testing in the sandbox environment for the following scenarios: 
+		○ New user: account creation, mailbox enablement, license assignment, and itnow ticket creation
+		○ Leaver: termination is processed in line with the current process
+		○ Negative test cases, including confirmation that no account is created for General users while the birthright logic is in place
+	6. Provide evidence of all testing performed, along with the test cases used.
+	7. Complete the deployment document and associated artifacts.
+	8. Create the change request for production deployment.
+
+Title: 3F Onboarding – Update Rum Birthright Logic to Include 3F and Enable Entra ID Provisioning
+Description:
+3F is a business within the Rum business unit. The Rum birthright logic currently provisions Rum users only. The goal is to provision 3F users in line with the existing Rum process, where accounts are created directly in Entra ID. This requires a complete validation of the production data and an update to the Rum birthright logic to include 3F.
+Requirements:
+	1. Validate the production data for 3F users and implement the logic in the Rum birthright to include 3F.
+	2. Perform a complete analysis of all 3F users in the HR file against the birthright criteria, and provide counts and supporting lists for each of the following: 
+		○ Users with an existing Entra ID account
+		○ Changes that will be applied to existing users once they meet the birthright criteria
+		○ Users for whom a new account will be created
+		○ Existing users at risk of duplicate account creation (Entra ID account exists but is uncorrelated or already duplicated)
+		○ Active users with missing HR values that could result in account disablement or access removal
+		○ Terminated users
+	3. Validate the birthright roles, transforms, and workflows. Confirm that identity attributes are populated as expected and that all corresponding values are reflected correctly on the Entra ID account.
+	4. Complete end-to-end testing in the sandbox environment for the following scenarios: 
+		○ New user: account creation, mailbox enablement, license assignment, itnow ticket creation, and email notification to the manager and local IT team once the account is created
+		○ Leaver: termination is processed in line with the current process
+		○ Negative test cases
+	5. Provide evidence of all testing performed, along with the test cases used.
+	6. Complete the deployment document and associated artifacts.
+	7. Create the change request for production deployment.
+
+Title: Rum Email Domain – Update Transform to Calculate Email Domain Based on Workplace Location
+Description:
+The email domain for three business units in Rum is currently calculated using xyx.cyc.dlys. The existing transform must be updated to calculate the email domain based on WORKPLACE_LOCATION. A previous analysis, confirmed by HR, identified only three impacted users. This needs to be re-validated against current production data before the change is deployed.
+Requirements:
+	1. Update the current transform to calculate the email domain based on WORKPLACE_LOCATION.
+	2. Perform a complete analysis of all users in the three impacted business units who are currently in production, and provide counts and supporting lists for each of the following: 
+		○ Users whose email domain will change as a result of the new logic
+		○ Users whose email domain will remain unchanged
+	3. Confirm whether the previous finding of three impacted users is still correct.
+	4. Complete end-to-end testing in the sandbox environment to validate the transform change for the following scenarios: 
+		○ New user: account creation with the correct email domain
+		○ Existing user: email domain changes only for the expected impacted users
+	5. Provide evidence of all testing performed, along with the test cases used.
+	6. Complete the deployment document and associated artifacts.
+	7. Create the change request for production deployment.
+Note: Please refer to the previous analysis file completed by Harry.
+
+Title: Mailbox Enablement – Update Script to Create All Required Proxy Addresses for New Users
+Description:
+Since the Exchange policy was disabled for new user creation, the required proxy addresses are no longer being created for new users. The mailbox enablement script must be updated to add all proxy addresses required for new users. Existing employees created before the Exchange policy was disabled should be used as the reference for the expected proxy addresses.
+Requirements:
+	1. Review existing employees created before the Exchange policy was disabled, and document the full set of proxy addresses required for a new user.
+	2. Update the mailbox enablement script to create all required proxy addresses for new users.
+	3. Complete end-to-end testing in the sandbox environment to confirm that the mailbox is enabled and all required proxy addresses are created for a new user.
+	4. Provide evidence of the proxy addresses created for the new employee.
+	5. Complete the deployment document and associated artifacts.
+	6. Create the change request for production deployment.
+
+
+Title: Microsoft License Change – Update SailPoint License Assignment and Removal from E5 to E7
+Description:
+Due to a recent organizational change in Microsoft licensing from E5 to E7, the E5 license is no longer available in our organization. SailPoint roles, transforms, and workflows that assign or remove the E5 license must be analyzed and updated to use E7. This change applies to all business units provisioned by SailPoint where the E5 license is assigned.
+Requirements:
+	1. Perform an analysis of the production SailPoint roles, transforms, and workflows, and provide a list of each of the following: 
+		○ Roles, transforms, and workflows where license assignment is configured
+		○ Values in transforms that may trigger license assignment for users
+		○ Configuration that removes the license at the time of leaver
+	2. Validate the current process to determine how the change may impact current users, and provide counts and supporting lists of impacted users by business unit.
+	3. Schedule a call with the Infra team to discuss the groups associated with the E7 license, and to understand whether the license assignment process differs from the current process.
+	4. Complete end-to-end testing in the sandbox environment for the following scenarios: 
+		○ New user: account creation, mailbox enablement, license assignment, and itnow ticket creation
+		○ Leaver: termination is processed in line with the current process, including license removal
+		○ Negative test cases
+	5. Provide evidence of all testing performed, along with the test cases used.
+	6. Complete the deployment document and associated artifacts.
+	7. Create the change request for production deployment.
+
+Title: Prehire Provisioning – Create Birthright Logic to Provision Specific Prehire Users by Employee ID
+Description:
+Under the current process, user accounts are created only within 14 days of the employee's start date. A new birthright logic is required to provision accounts for specific prehire users ahead of that window. This birthright must provision a user only when their employee ID is explicitly listed in the birthright criteria. Because it is intended to target specific users, it must not create accounts for any other prehire users across all business units.
+Requirements:
+	1. Create a new birthright logic to provision prehire user accounts, with membership based only on the employee IDs listed in the birthright criteria.
+	2. Validate that the new birthright does not create accounts for any other prehire users across all business units.
+	3. Validate the overlap with the standard birthright. Confirm that once a listed user reaches the 14-day window and meets both birthrights, no duplicate account is created and mailbox enablement, license assignment, and itnow ticket creation are not triggered a second time.
+	4. Define and document the process for maintaining the employee ID list, including when IDs are removed after the user's start date.
+	5. Complete end-to-end testing in the sandbox environment for the following scenarios: 
+		○ New user: account creation, mailbox enablement, license assignment, and itnow ticket creation for a prehire user whose employee ID is listed
+		○ Listed user reaching the 14-day window and meeting the standard birthright
+		○ Negative test cases, including confirmation that no account is created for prehire users whose employee ID is not listed
+	6. Provide evidence of all testing performed, along with the test cases used.
+	7. Complete the deployment document and associated artifacts.
+	8. Create the change request for production deployment.
+
+Title: AUS Manager Mapping – Implement Manager2 Logic for Manager Assignment in SailPoint
+Description:
+For AUS, there is currently only one manager field, and managers are mapped based on that field. A new logic must be implemented in SailPoint to check the manager2 field. If manager2 has a value, the user's manager is taken from manager2. Otherwise, the user's manager is taken from the manager field. A sample file has already been provided and must be used to validate against production that all managers listed in manager2 are managed by SailPoint.
+Requirements:
+	1. Implement the new logic in SailPoint to assign the manager from manager2 when it has a value, and from the manager field when it does not.
+	2. Using the sample file provided, validate against production and provide counts and supporting lists for each of the following: 
+		○ Managers in the manager2 field who exist as identities managed by SailPoint
+		○ Managers in the manager2 field who are not found in SailPoint
+		○ Managers in the manager2 field who are inactive or terminated
+		○ Existing AUS users whose manager will change as a result of the new logic
+	3. Confirm the expected behavior when the manager2 value is invalid or the manager is not found in SailPoint.
+	4. Validate that the updated manager is reflected correctly on the identity and on downstream accounts where the manager attribute is provisioned.
+	5. Complete end-to-end testing in the sandbox environment for the following scenarios: 
+		○ User with a manager2 value: manager is populated from manager2
+		○ User without a manager2 value: manager is populated from the manager field
+		○ Negative test cases, including an invalid manager2 value and confirmation that non-AUS users are not impacted
+	6. Provide evidence of all testing performed, along with the test cases used.
+	7. Complete the deployment document and associated artifacts.
+	8. Create the change request for production deployment.
+
+
+
+
+
+
